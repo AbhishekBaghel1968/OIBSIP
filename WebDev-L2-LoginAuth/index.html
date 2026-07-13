@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SecureAuth Pro - Login Terminal</title>
+  
+  <!-- FontAwesome Icons for modern web UI -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  
+  <!-- Application Styling -->
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+  <!-- Cybernetic Glow Orbs for visual layout -->
+  <div class="cyber-orb orb-cyan"></div>
+  <div class="cyber-orb orb-purple"></div>
+  <div class="cyber-orb orb-gold"></div>
+
+  <div class="auth-container">
+    <div class="auth-card">
+      <div class="card-header-line"></div>
+      
+      <div class="card-header">
+        <div class="brand-icon">
+          <i class="fa-solid fa-shield-halved"></i>
+        </div>
+        <h2>SecureAuth Pro</h2>
+        <p>Establish secure authentication session</p>
+      </div>
+
+      <!-- Error message container (hidden by default) -->
+      <div class="error-container" id="error-message">
+        <i class="fa-solid fa-triangle-exclamation"></i>
+        <span class="msg-text">Error during authorization checks.</span>
+      </div>
+
+      <!-- Success message container (hidden by default) -->
+      <div class="success-container" id="success-message">
+        <i class="fa-solid fa-square-check"></i>
+        <span class="msg-text">Authentication successful.</span>
+      </div>
+
+      <!-- Login Form -->
+      <form id="login-form">
+        
+        <!-- Email/Username Input -->
+        <div class="form-group">
+          <label class="form-label" for="login-identifier">Username or Email</label>
+          <div class="input-wrapper">
+            <input 
+              type="text" 
+              id="login-identifier" 
+              class="form-input" 
+              placeholder="e.g., agent_neo or neo@matrix.io"
+              autocomplete="username"
+              required
+            >
+            <i class="fa-solid fa-user input-icon"></i>
+          </div>
+        </div>
+
+        <!-- Password Input -->
+        <div class="form-group">
+          <label class="form-label" for="login-password">Security Password</label>
+          <div class="input-wrapper">
+            <input 
+              type="password" 
+              id="login-password" 
+              class="form-input" 
+              placeholder="••••••••"
+              autocomplete="current-password"
+              required
+            >
+            <i class="fa-solid fa-lock input-icon"></i>
+            <i class="fa-regular fa-eye password-toggle" id="toggle-password"></i>
+          </div>
+        </div>
+
+        <!-- Remember Me and Forgot Password links -->
+        <div class="form-helper-row">
+          <label class="checkbox-label" for="login-remember">
+            <input type="checkbox" id="login-remember">
+            Remember Me
+          </label>
+          <a href="#" class="auth-link" id="forgot-password-link">Forgot Password?</a>
+        </div>
+
+        <!-- Login Button -->
+        <button type="submit" class="cyber-btn" id="login-btn">
+          <i class="fa-solid fa-terminal"></i>
+          Initialize Session
+        </button>
+
+      </form>
+
+      <!-- Footer navigation -->
+      <div class="auth-footer">
+        <p>Identity unregistered? <a href="register.html" class="auth-link">Register Core</a></p>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- Forgot Password Recovery Modal -->
+  <div class="modal-overlay" id="forgot-modal">
+    <div class="modal-card">
+      <div class="card-header-line"></div>
+      <button class="modal-close" id="close-modal"><i class="fa-solid fa-xmark"></i></button>
+      
+      <div class="card-header" style="margin-bottom: 20px;">
+        <div class="brand-icon" style="font-size: 1.8rem; color: var(--secondary-purple);">
+          <i class="fa-solid fa-rotate-left"></i>
+        </div>
+        <h3 style="font-family: var(--font-cyber); font-size: 1.2rem; text-transform: uppercase; letter-spacing: 1px;">Recover Identity</h3>
+        <p style="font-size: 0.8rem;">Enter your recovery passphrase to reset password</p>
+      </div>
+
+      <!-- Modal specific feedback alerts -->
+      <div class="error-container" id="forgot-error">
+        <i class="fa-solid fa-triangle-exclamation"></i>
+        <span class="msg-text">Validation failed.</span>
+      </div>
+
+      <div class="success-container" id="forgot-success">
+        <i class="fa-solid fa-square-check"></i>
+        <span class="msg-text">Reset successful.</span>
+      </div>
+
+      <form id="forgot-form">
+        <!-- Identity Field -->
+        <div class="form-group">
+          <label class="form-label" for="forgot-identifier">Username or Email</label>
+          <div class="input-wrapper">
+            <input type="text" id="forgot-identifier" class="form-input" placeholder="Enter username or email" required>
+            <i class="fa-solid fa-user input-icon"></i>
+          </div>
+        </div>
+
+        <!-- Recovery passphrase field -->
+        <div class="form-group">
+          <label class="form-label" for="forgot-recovery">Recovery Passphrase</label>
+          <div class="input-wrapper">
+            <input type="text" id="forgot-recovery" class="form-input" placeholder="e.g., morpheus" required>
+            <i class="fa-solid fa-key input-icon"></i>
+          </div>
+        </div>
+
+        <!-- New password field -->
+        <div class="form-group">
+          <label class="form-label" for="forgot-new-password">New Security Password</label>
+          <div class="input-wrapper">
+            <input type="password" id="forgot-new-password" class="form-input" placeholder="Minimum 8 chars, 1 number" required>
+            <i class="fa-solid fa-lock input-icon"></i>
+          </div>
+        </div>
+
+        <button type="submit" class="cyber-btn" style="background: var(--secondary-purple); box-shadow: 0 4px 15px rgba(161, 0, 255, 0.25);">
+          <i class="fa-solid fa-shield-halved"></i> Update Password
+        </button>
+      </form>
+    </div>
+  </div>
+
+  <!-- Shared authentication logic -->
+  <script src="js/auth.js"></script>
+</body>
+</html>

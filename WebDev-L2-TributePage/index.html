@@ -1,0 +1,651 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="A premium luxury-tier interactive tribute to Ratan Tata, showcasing his life, achievements, philosophy, and legacy of compassionate capitalism.">
+    <title>The Legacy of Ratan Tata | A Premium Tribute</title>
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;0,700;1,300;1,400&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Style Sheet -->
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <!-- 1. Reading Progress Bar -->
+    <div class="reading-progress-bar" id="readingProgressBar" aria-hidden="true"></div>
+
+    <!-- 2. Splash Preloader -->
+    <div class="preloader" id="preloader" role="dialog" aria-modal="true" aria-label="Loading Website">
+        <div class="loader-content">
+            <div class="loader-spinner"></div>
+            <div class="loader-brand">TATA<span>.</span></div>
+            <p class="loader-tag">Stewardship & Humility</p>
+        </div>
+    </div>
+
+    <!-- Custom Cursor -->
+    <div class="custom-cursor" id="customCursor" aria-hidden="true"></div>
+    <div class="custom-cursor-glow" id="customCursorGlow" aria-hidden="true"></div>
+
+    <!-- Floating Navigation / Controls -->
+    <!-- Floating Back to Top Button -->
+    <button class="back-to-top" id="backToTop" aria-label="Back to Top" tabindex="0">
+        <i class="fa-solid fa-arrow-up"></i>
+    </button>
+
+    <!-- Theme Toggle Switch -->
+    <button class="theme-toggle" id="themeToggle" aria-label="Toggle Light and Dark Theme" tabindex="0">
+        <i class="fa-solid fa-moon"></i>
+        <i class="fa-solid fa-sun"></i>
+    </button>
+
+    <!-- Navigation Header -->
+    <nav class="glass-nav" id="mainNav" role="navigation" aria-label="Main Navigation">
+        <div class="nav-container">
+            <a href="#hero" class="nav-logo" aria-label="Tribute Home page logo link">TATA<span>.</span></a>
+            <div class="nav-links" id="navLinks">
+                <a href="#biography" class="nav-link" tabindex="0">Biography</a>
+                <a href="#timeline" class="nav-link" tabindex="0">Timeline</a>
+                <a href="#achievements" class="nav-link" tabindex="0">Achievements</a>
+                <a href="#companies" class="nav-link" tabindex="0">Companies</a>
+                <a href="#philanthropy" class="nav-link" tabindex="0">Philanthropy</a>
+                <a href="#gallery" class="nav-link" tabindex="0">Gallery</a>
+                <a href="#legacy" class="nav-link" tabindex="0">Legacy</a>
+            </div>
+            <button class="menu-toggle" id="menuToggle" aria-label="Toggle navigation menu menu button" aria-expanded="false" tabindex="0">
+                <i class="fa-solid fa-bars"></i>
+            </button>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <header class="hero-section" id="hero">
+        <!-- Particle Animation Canvas -->
+        <canvas class="particle-canvas" id="particleCanvas" aria-hidden="true"></canvas>
+        <div class="hero-bg-overlay"></div>
+        <div class="hero-container">
+            <div class="hero-grid-split">
+                <!-- Left Column: Typography Content -->
+                <div class="hero-text-col">
+                    <span class="hero-pretitle fade-up-init" id="typingText"></span>
+                    <h1 class="hero-title fade-up-init">RATAN TATA</h1>
+                    <p class="hero-subtitle fade-up-init">The visionary industrialist who built global empires, championed humility, and dedicated his life to lifting humanity.</p>
+                    
+                    <!-- Inspirational Quote inside Hero -->
+                    <div class="hero-quote-card fade-up-init">
+                        <i class="fa-solid fa-quote-left hero-quote-mark" aria-hidden="true"></i>
+                        <p class="hero-quote-text">"I don't believe in taking right decisions. I take decisions and then make them right."</p>
+                    </div>
+
+                    <div class="hero-btn-container fade-up-init">
+                        <a href="#biography" class="btn-primary ripple-btn" tabindex="0">Explore His Journey</a>
+                        <a href="#philanthropy" class="btn-secondary ripple-btn" tabindex="0">His Philanthropic Legacy</a>
+                    </div>
+                </div>
+
+                <!-- Right Column: Large Portrait -->
+                <div class="hero-image-col fade-up-init">
+                    <div class="hero-portrait-frame">
+                        <img src="assets/ratan_tata_portrait.png" alt="Portrait of Ratan Tata in monochrome style, showing business integrity." class="hero-portrait-img">
+                        <div class="portrait-glowing-effect" aria-hidden="true"></div>
+                        <div class="portrait-border-outline" aria-hidden="true"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="scroll-indicator fade-up-init">
+            <span class="scroll-text">Scroll to Begin</span>
+            <div class="mouse-icon" aria-hidden="true">
+                <div class="mouse-wheel"></div>
+            </div>
+        </div>
+    </header>
+
+    <main>
+        <!-- Biography Section -->
+        <section id="biography" class="bio-section scroll-reveal" aria-labelledby="bioHeading">
+            <div class="section-container">
+                <span class="section-tag">A Life of Purpose</span>
+                <h2 class="section-title" id="bioHeading">The Architect of Modern India</h2>
+                <p class="section-desc">Raised on values, polished by architectural discipline, and driven by an enduring sense of duty to India.</p>
+
+                <div class="bio-subsections-grid">
+                    <!-- Subsection 1: Early Life -->
+                    <div class="bio-card" tabindex="0">
+                        <span class="bio-card-num" aria-hidden="true">01</span>
+                        <h3>Early Life</h3>
+                        <p>Born on December 28, 1937, in Bombay, Ratan Tata was raised by his grandmother, Lady Navajbai Tata, following his parents' separation. In the quiet dignity of his grandmother’s home, he was taught that wealth is a responsibility, and integrity is non-negotiable. This moral foundation shaped his entire life.</p>
+                    </div>
+                    
+                    <!-- Subsection 2: Education -->
+                    <div class="bio-card" tabindex="0">
+                        <span class="bio-card-num" aria-hidden="true">02</span>
+                        <h3>Education</h3>
+                        <p>Driven by a passion for design and structure, he studied Architecture and Structural Engineering at Cornell University, graduating in 1962. Later, in 1975, he completed the Advanced Management Program at Harvard Business School, blending structural creativity with rigorous commercial foresight.</p>
+                    </div>
+
+                    <!-- Subsection 3: Career -->
+                    <div class="bio-card" tabindex="0">
+                        <span class="bio-card-num" aria-hidden="true">03</span>
+                        <h3>Career Roots</h3>
+                        <p>Ratan Tata turned down a job at IBM in the US to return to India. J.R.D. Tata sent him to the shop floor of Tata Steel in Jamshedpur. He spent years shoveling limestone and working in noisy blast furnaces alongside blue-collar laborers, grounding him in direct empathy for the working class.</p>
+                    </div>
+
+                    <!-- Subsection 4: Tata Group Journey -->
+                    <div class="bio-card" tabindex="0">
+                        <span class="bio-card-num" aria-hidden="true">04</span>
+                        <h3>Tata Sons Chairman</h3>
+                        <p>Taking the reins as Chairman in 1991, Ratan Tata modernised the domestic conglomerate to face India's open economy. He expanded Tata Sons internationally, multiplying revenues 40-fold and profits 50-fold, creating a global standard before retiring in 2012.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Timeline Section -->
+        <section id="timeline" class="timeline-section scroll-reveal" aria-labelledby="timelineHeading">
+            <div class="section-container">
+                <span class="section-tag">Historical Milestones</span>
+                <h2 class="section-title" id="timelineHeading">The Chronology of Greatness</h2>
+                <p class="section-desc">Trace the key moments that defined the legacy of Ratan Tata from his early years to his global impact.</p>
+                
+                <div class="timeline-container">
+                    <div class="timeline-line" aria-hidden="true">
+                        <div class="timeline-progress" id="timelineProgress"></div>
+                    </div>
+                    
+                    <div class="timeline-epochs" role="tablist" aria-label="Chronological Epochs Selector">
+                        <button class="epoch-btn active" data-index="0" role="tab" aria-selected="true" aria-controls="epoch-card-0" id="epoch-btn-0" tabindex="0">1937 - 1962</button>
+                        <button class="epoch-btn" data-index="1" role="tab" aria-selected="false" aria-controls="epoch-card-1" id="epoch-btn-1" tabindex="0">1962 - 1991</button>
+                        <button class="epoch-btn" data-index="2" role="tab" aria-selected="false" aria-controls="epoch-card-2" id="epoch-btn-2" tabindex="0">1991 - 2012</button>
+                        <button class="epoch-btn" data-index="3" role="tab" aria-selected="false" aria-controls="epoch-card-3" id="epoch-btn-3" tabindex="0">2012 - 2024</button>
+                    </div>
+
+                    <div class="timeline-display">
+                        <div class="timeline-content-card active" id="epoch-card-0" role="tabpanel" aria-labelledby="epoch-btn-0">
+                            <span class="timeline-date">1937 — 1962</span>
+                            <h3>Foundations & Cornell Years</h3>
+                            <p>Ratan Tata was born in Bombay (now Mumbai). After completing his schooling in India, he traveled to the United States to study Architecture and Structural Engineering at Cornell University, graduating in 1962. During his time at Cornell, he worked jobs like washing dishes to maintain independence, building the humility that defined his life.</p>
+                            <ul class="timeline-bullets">
+                                <li><strong>1937:</strong> Born to Naval and Sooni Tata in Mumbai.</li>
+                                <li><strong>1959:</strong> Entered Cornell University, NY, USA.</li>
+                                <li><strong>1962:</strong> Graduated with a B.Arch degree, preparing for a lifetime of design and architecture in business.</li>
+                            </ul>
+                        </div>
+
+                        <div class="timeline-content-card" id="epoch-card-1" role="tabpanel" aria-labelledby="epoch-btn-1" aria-hidden="true">
+                            <span class="timeline-date">1962 — 1991</span>
+                            <h3>The Shop Floor to Leadership</h3>
+                            <p>Ratan Tata rejected an offer from IBM in the United States to return to India at J.R.D. Tata's insistence. He began working at Tata Steel in Jamshedpur, laboring on the shop floor. In the 1970s and 80s, he was given charge of struggling group companies like Nelco and Empress Mills, where he demonstrated strategic grit and modernization capabilities.</p>
+                            <ul class="timeline-bullets">
+                                <li><strong>1962:</strong> Joins Tata Industries; sent to Jamshedpur to work at Tata Steel.</li>
+                                <li><strong>1971:</strong> Appointed Director-in-charge of National Radio and Electronics (Nelco).</li>
+                                <li><strong>1981:</strong> Appointed Chairman of Tata Industries, starting a strategic blueprint for high-tech future growth.</li>
+                            </ul>
+                        </div>
+
+                        <div class="timeline-content-card" id="epoch-card-2" role="tabpanel" aria-labelledby="epoch-btn-2" aria-hidden="true">
+                            <span class="timeline-date">1991 — 2012</span>
+                            <h3>Global Expansion Era</h3>
+                            <p>Taking over as Chairman of Tata Group in 1991 amidst India's economic liberalization, Ratan Tata systematically restructured the group. He boldy globalized Tata by acquiring Tetley (2000), Corus Steel (2007), and Jaguar Land Rover (2008), transforming a domestic conglomerate into a global household name. He also spearheaded the launch of the Tata Indica and Tata Nano, aiming to provide affordable cars to millions.</p>
+                            <ul class="timeline-bullets">
+                                <li><strong>1991:</strong> Becomes the 5th Chairman of Tata Group, succeeding J.R.D. Tata.</li>
+                                <li><strong>1998:</strong> Launches the Tata Indica, India's first indigenously designed passenger car.</li>
+                                <li><strong>2008:</strong> Acquires Jaguar Land Rover and launches the Tata Nano, demonstrating global ambition and social concern.</li>
+                            </ul>
+                        </div>
+
+                        <div class="timeline-content-card" id="epoch-card-3" role="tabpanel" aria-labelledby="epoch-btn-3" aria-hidden="true">
+                            <span class="timeline-date">2012 — 2024</span>
+                            <h3>Legacy, Mentorship & Eternity</h3>
+                            <p>Ratan Tata stepped down as active Chairman in 2012, transitioning to Chairman Emeritus of Tata Sons and Chairman of Tata Trusts. He dedicated his final years to investing in young Indian startups, championing animal welfare, and reinforcing the trust structures of Tata Group. His passing in October 2024 marked the end of an era, but his values remain a guiding light for global business.</p>
+                            <ul class="timeline-bullets">
+                                <li><strong>2012:</strong> Retires as active Chairman of Tata Sons, succeeded by Cyrus Mistry.</li>
+                                <li><strong>2015+:</strong> Actively invests in and mentors over 30 tech startups (Paytm, Ola, Lybrate, Lenskart).</li>
+                                <li><strong>2024:</strong> Passed away on October 9, honored with a state funeral and global tributes for a lifetime of selfless leadership.</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Achievements Section -->
+        <section id="achievements" class="achievements-section scroll-reveal" aria-labelledby="achieveHeading">
+            <div class="section-container">
+                <span class="section-tag">Decorations & Dimensions</span>
+                <h2 class="section-title" id="achieveHeading">Achievements & Recognitions</h2>
+                <p class="section-desc">A life evaluated by moral leadership, dynamic business growth, and national gratitude.</p>
+                
+                <div class="achievements-category-grid">
+                    <!-- Achievements Category 1: Awards -->
+                    <div class="achievement-cat-block" tabindex="0">
+                        <div class="cat-header">
+                            <i class="fa-solid fa-medal" aria-hidden="true"></i>
+                            <h3>Civilian & Global Honors</h3>
+                        </div>
+                        <ul class="achievement-cat-list">
+                            <li>
+                                <strong>Padma Vibhushan (2008)</strong>
+                                <span>India's second-highest civilian honor for exceptional contribution to industry and nation-building.</span>
+                            </li>
+                            <li>
+                                <strong>Padma Bhushan (2000)</strong>
+                                <span>Awarded for outstanding contributions to trade, commerce, and industrial relations.</span>
+                            </li>
+                            <li>
+                                <strong>Knight Commander of the British Empire (2009)</strong>
+                                <span>Knighted by Queen Elizabeth II for Indo-British trade relationship advancements.</span>
+                            </li>
+                            <li>
+                                <strong>Carnegie Medal of Philanthropy (2006)</strong>
+                                <span>Recognized for systematic, trust-directed giving systems.</span>
+                            </li>
+                        </ul>
+                    </div>
+
+                    <!-- Achievements Category 2: Leadership -->
+                    <div class="achievement-cat-block" tabindex="0">
+                        <div class="cat-header">
+                            <i class="fa-solid fa-users-gear" aria-hidden="true"></i>
+                            <h3>Moral Leadership</h3>
+                        </div>
+                        <ul class="achievement-cat-list">
+                            <li>
+                                <strong>Ethics Over Profit</strong>
+                                <span>Enforced the Tata Code of Conduct, ensuring values governed the group's global actions.</span>
+                            </li>
+                            <li>
+                                <strong>Simplicity and Humility</strong>
+                                <span>A billionaire leader who stayed in modest apartments, traveled economy, and personally handled customer grievances.</span>
+                            </li>
+                            <li>
+                                <strong>Crisis Resilience</strong>
+                                <span>Lead with grace during the 2008 Mumbai attacks, ensuring medical care and welfare for every Taj employee and victim.</span>
+                            </li>
+                        </ul>
+                    </div>
+
+                    <!-- Achievements Category 3: Business Growth -->
+                    <div class="achievement-cat-block" tabindex="0">
+                        <div class="cat-header">
+                            <i class="fa-solid fa-chart-line" aria-hidden="true"></i>
+                            <h3>Business Growth</h3>
+                        </div>
+                        <ul class="achievement-cat-list">
+                            <li>
+                                <strong>40x Revenue Expansion</strong>
+                                <span>Scaled Tata Group revenues to over $100 Billion during his tenure.</span>
+                            </li>
+                            <li>
+                                <strong>Global Empire Modernization</strong>
+                                <span>Pioneered global brand acquisitions, making Tata a globally recognized industrial leader.</span>
+                            </li>
+                            <li>
+                                <strong>Software Services IPO</strong>
+                                <span>Listed TCS on the stock exchange, creating a massive digital wealth machine for India.</span>
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Companies Section -->
+        <section id="companies" class="companies-section scroll-reveal" aria-labelledby="compHeading">
+            <div class="section-container">
+                <span class="section-tag">Globalizing the Empire</span>
+                <h2 class="section-title" id="compHeading">Companies Showcase</h2>
+                <p class="section-desc">From massive infrastructure and software networks to legendary automotive scale and startup investments.</p>
+                
+                <div class="companies-grid-eight">
+                    <!-- Card 1: Tata Motors -->
+                    <div class="company-card-new" tabindex="0" role="button" aria-haspopup="dialog" aria-label="Tata Motors Portfolio info card">
+                        <div class="comp-img" style="background-image: url('assets/tata_motors.png');"></div>
+                        <div class="comp-overlay"></div>
+                        <div class="comp-content">
+                            <h3>Tata Motors</h3>
+                            <span class="comp-tag">Automotive & JLR</span>
+                            <p>Spearheaded the indigenous Indica passenger car and the social-minded Tata Nano. Rescued and turned around the iconic British Jaguar Land Rover brand in 2008.</p>
+                        </div>
+                    </div>
+
+                    <!-- Card 2: TCS -->
+                    <div class="company-card-new" tabindex="0" role="button" aria-haspopup="dialog" aria-label="TCS Portfolio info card">
+                        <div class="comp-img" style="background-image: url('assets/tcs.png');"></div>
+                        <div class="comp-overlay"></div>
+                        <div class="comp-content">
+                            <h3>TCS</h3>
+                            <span class="comp-tag">Information Technology</span>
+                            <p>Guided Tata Consultancy Services to a public IPO in 2004, establishing India's leading digital service provider and one of the world's most valuable IT brands.</p>
+                        </div>
+                    </div>
+
+                    <!-- Card 3: Tata Steel -->
+                    <div class="company-card-new" tabindex="0" role="button" aria-haspopup="dialog" aria-label="Tata Steel Portfolio info card">
+                        <div class="comp-img" style="background-image: url('assets/tata_steel.png');"></div>
+                        <div class="comp-overlay"></div>
+                        <div class="comp-content">
+                            <h3>Tata Steel</h3>
+                            <span class="comp-tag">Metals & Infrastructure</span>
+                            <p>Modernized manufacturing tracks at Jamshedpur and acquired Corus Steel in 2007, solidifying Tata's position as a global metal powerhouse.</p>
+                        </div>
+                    </div>
+
+                    <!-- Card 4: Titan -->
+                    <div class="company-card-new" tabindex="0" role="button" aria-haspopup="dialog" aria-label="Titan Company Portfolio info card">
+                        <div class="comp-img" style="background-image: url('assets/titan.png');"></div>
+                        <div class="comp-overlay"></div>
+                        <div class="comp-content">
+                            <h3>Titan Company</h3>
+                            <span class="comp-tag">Watches & Jewelry</span>
+                            <p>Re-engineered the watch market and built Tanishq, transforming unorganized jewelry retail into a trusted premium lifestyle brand.</p>
+                        </div>
+                    </div>
+
+                    <!-- Card 5: Tata Power -->
+                    <div class="company-card-new" tabindex="0" role="button" aria-haspopup="dialog" aria-label="Tata Power Portfolio info card">
+                        <div class="comp-img" style="background-image: url('assets/tata_power.png');"></div>
+                        <div class="comp-overlay"></div>
+                        <div class="comp-content">
+                            <h3>Tata Power</h3>
+                            <span class="comp-tag">Energy & Renewables</span>
+                            <p>Pioneered clean energy transitions, investing heavily in solar generation and creating EV charging networks across India.</p>
+                        </div>
+                    </div>
+
+                    <!-- Card 6: Taj Hotels -->
+                    <div class="company-card-new" tabindex="0" role="button" aria-haspopup="dialog" aria-label="Taj Hotels Portfolio info card">
+                        <div class="comp-img" style="background-image: url('assets/taj_hotels.png');"></div>
+                        <div class="comp-overlay"></div>
+                        <div class="comp-content">
+                            <h3>Taj Hotels</h3>
+                            <span class="comp-tag">Hospitality Heritage</span>
+                            <p>Protected and restored the historic Taj Mahal Palace, Mumbai. Famously prioritized employee support after the 26/11 attacks.</p>
+                        </div>
+                    </div>
+
+                    <!-- Card 7: Air India -->
+                    <div class="company-card-new" tabindex="0" role="button" aria-haspopup="dialog" aria-label="Air India Portfolio info card">
+                        <div class="comp-img" style="background-image: url('assets/air_india.png');"></div>
+                        <div class="comp-overlay"></div>
+                        <div class="comp-content">
+                            <h3>Air India</h3>
+                            <span class="comp-tag">Aviation Reunion</span>
+                            <p>Acquired and brought the national carrier back into the Tata folds in 2022, completing the historic loop J.R.D. Tata started in 1932.</p>
+                        </div>
+                    </div>
+
+                    <!-- Card 8: Startup Investments -->
+                    <div class="company-card-new" tabindex="0" role="button" aria-haspopup="dialog" aria-label="Startup Investments Portfolio info card">
+                        <div class="comp-img" style="background-image: url('assets/startups.png');"></div>
+                        <div class="comp-overlay"></div>
+                        <div class="comp-content">
+                            <h3>Startups Portfolio</h3>
+                            <span class="comp-tag">Mentorship & Ventures</span>
+                            <p>Mentored and invested in over 30 modern tech startups (Paytm, Ola, Lenskart, Urban Company), driving next-gen innovation.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Philanthropy Section -->
+        <section id="philanthropy" class="philanthropy-section scroll-reveal" aria-labelledby="philanHeading">
+            <div class="section-container">
+                <span class="section-tag">A Greater Purpose</span>
+                <h2 class="section-title" id="philanHeading">Philanthropy Pillars</h2>
+                <p class="section-desc">66% of Tata Sons' dividends go straight to Tata Trusts, systematically funding nation-building.</p>
+                
+                <div class="philanthropy-pillars-grid">
+                    <!-- Pillar 1: Education -->
+                    <div class="pillar-card" tabindex="0">
+                        <div class="pillar-icon"><i class="fa-solid fa-graduation-cap" aria-hidden="true"></i></div>
+                        <h3>Education</h3>
+                        <p>Endowed scholarships at Cornell, Harvard, and Indian schools. Funded the Tata Hall at Harvard Business School and supported thousands of young students annually.</p>
+                    </div>
+
+                    <!-- Pillar 2: Healthcare -->
+                    <div class="pillar-card" tabindex="0">
+                        <div class="pillar-icon"><i class="fa-solid fa-hospital-user" aria-hidden="true"></i></div>
+                        <h3>Healthcare</h3>
+                        <p>Built state-of-the-art cancer hospitals in Kolkata, Varanasi, and Ranchi. Provided subsidized treatments, rural mobile medical clinics, and digital diagnostic centers.</p>
+                    </div>
+
+                    <!-- Pillar 3: Research -->
+                    <div class="pillar-card" tabindex="0">
+                        <div class="pillar-icon"><i class="fa-solid fa-atom" aria-hidden="true"></i></div>
+                        <h3>Research Institutes</h3>
+                        <p>Funded centers like the Indian Institute of Science (IISc), Tata Institute of Fundamental Research (TIFR), and Tata Memorial Hospital to advance scientific discovery.</p>
+                    </div>
+
+                    <!-- Pillar 4: Social Innovation -->
+                    <div class="pillar-card" tabindex="0">
+                        <div class="pillar-icon"><i class="fa-solid fa-seedling" aria-hidden="true"></i></div>
+                        <h3>Social Innovation</h3>
+                        <p>Developed low-cost water filtration systems (Tata Swach), rural nutrition models, and clean water networks in dry farming zones.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Gallery Section (Image Slider + Lightbox) -->
+        <section id="gallery" class="gallery-section scroll-reveal" aria-labelledby="galleryHeading">
+            <div class="section-container">
+                <span class="section-tag">Capturing the Moments</span>
+                <h2 class="section-title" id="galleryHeading">Visual Memoirs</h2>
+                <p class="section-desc">A premium image slider and visual archive capturing key historical milestones. Press left/right arrow keys to navigate.</p>
+                
+                <!-- Gallery Image Slider -->
+                <div class="gallery-slider-wrapper" role="region" aria-label="Visual memoirs image gallery slider">
+                    <button class="slider-btn prev-btn ripple-btn" id="sliderPrevBtn" aria-label="Previous Slide Image" tabindex="0"><i class="fa-solid fa-chevron-left" aria-hidden="true"></i></button>
+                    
+                    <div class="slider-track-container">
+                        <div class="slider-track" id="sliderTrack">
+                            
+                            <!-- Slide 1 -->
+                            <div class="gallery-slide-item" data-src="assets/ratan_tata_portrait.png" data-caption="Classic portrait of simplicity - Ratan Tata." role="button" aria-haspopup="dialog" aria-label="View Ratan Tata portrait image full screen" tabindex="0">
+                                <img src="assets/ratan_tata_portrait.png" alt="Ratan Tata Profile" class="slider-img" loading="lazy">
+                                <div class="slide-info-overlay">
+                                    <h3>Ratan Tata Profile</h3>
+                                    <p>Classic portrait of simplicity.</p>
+                                </div>
+                            </div>
+
+                            <!-- Slide 2 -->
+                            <div class="gallery-slide-item" data-src="assets/taj_hotels.png" data-caption="The iconic Taj Mahal Palace, Mumbai - restoration led by Ratan Tata." role="button" aria-haspopup="dialog" aria-label="View Taj Mahal Palace image full screen" tabindex="0">
+                                <img src="assets/taj_hotels.png" alt="Taj Palace Hotel restoration" class="slider-img" loading="lazy">
+                                <div class="slide-info-overlay">
+                                    <h3>The Taj Mahal Palace</h3>
+                                    <p>Restored under his direction following 26/11.</p>
+                                </div>
+                            </div>
+
+                            <!-- Slide 3 -->
+                            <div class="gallery-slide-item" data-src="assets/tcs.png" data-caption="TCS leading the tech transformation globally under Tata leadership." role="button" aria-haspopup="dialog" aria-label="View Technology transformation image full screen" tabindex="0">
+                                <img src="assets/tcs.png" alt="Technology and Innovation" class="slider-img" loading="lazy">
+                                <div class="slide-info-overlay">
+                                    <h3>Global Innovation</h3>
+                                    <p>TCS leading global IT modernization.</p>
+                                </div>
+                            </div>
+
+                            <!-- Slide 4 -->
+                            <div class="gallery-slide-item" data-src="assets/tata_motors.png" data-caption="Tata Motors innovation - designing for mass transit." role="button" aria-haspopup="dialog" aria-label="View Engineering drive image full screen" tabindex="0">
+                                <img src="assets/tata_motors.png" alt="Engineering Excellence" class="slider-img" loading="lazy">
+                                <div class="slide-info-overlay">
+                                    <h3>Engineering Drive</h3>
+                                    <p>Re-designing mobility for the common man.</p>
+                                </div>
+                            </div>
+
+                            <!-- Slide 5 -->
+                            <div class="gallery-slide-item" data-src="assets/clean_water.png" data-caption="Tata Trusts focus on sustainable clean water for rural communities." role="button" aria-haspopup="dialog" aria-label="View clean water mission image full screen" tabindex="0">
+                                <img src="assets/clean_water.png" alt="Sustainable Development" class="slider-img" loading="lazy">
+                                <div class="slide-info-overlay">
+                                    <h3>Clean Water Mission</h3>
+                                    <p>Strategic infrastructure in rural villages.</p>
+                                </div>
+                            </div>
+
+                        </div>
+                    </div>
+
+                    <button class="slider-btn next-btn" id="sliderNextBtn" aria-label="Next Slide Image" tabindex="0"><i class="fa-solid fa-chevron-right" aria-hidden="true"></i></button>
+                </div>
+                
+                <!-- Slider Indicator Dots -->
+                <div class="slider-dots-container" id="sliderDots" role="tablist" aria-label="Slider navigation indicators">
+                    <!-- Dots will be added dynamically by JS -->
+                </div>
+            </div>
+        </section>
+
+        <!-- Quotes Section -->
+        <section class="quotes-section scroll-reveal" id="quotes" aria-labelledby="quotesHeading">
+            <div class="quotes-bg-pattern" aria-hidden="true"></div>
+            <div class="section-container">
+                <h2 class="sr-only" id="quotesHeading">Inspirational Quotes</h2>
+                <div class="quotes-carousel" role="region" aria-label="Inspirational Quotes Carousel">
+                    <i class="fa-solid fa-quote-left quote-icon" aria-hidden="true"></i>
+                    
+                    <div class="quote-slide active" id="quote-0">
+                        <blockquote class="quote-text">"None can destroy iron, but its own rust can. Likewise, none can destroy a person, but their own mindset can."</blockquote>
+                        <cite class="quote-author">— Ratan Tata</cite>
+                    </div>
+
+                    <div class="quote-slide" id="quote-1">
+                        <blockquote class="quote-text">"Ups and downs in life are very important to keep us going, because a straight line even in an E.C.G. means we are not alive."</blockquote>
+                        <cite class="quote-author">— Ratan Tata</cite>
+                    </div>
+
+                    <div class="quote-slide" id="quote-2">
+                        <blockquote class="quote-text">"If you want to walk fast, walk alone. But if you want to walk far, walk together."</blockquote>
+                        <cite class="quote-author">— Ratan Tata</cite>
+                    </div>
+
+                    <div class="quote-slide" id="quote-3">
+                        <blockquote class="quote-text">"Apart from values and ethics which I have tried to live by, the legacy I would like to leave behind is a very simple one – that I stood up for what I thought was the right thing, and I tried to be as fair and honest as I could be."</blockquote>
+                        <cite class="quote-author">— Ratan Tata</cite>
+                    </div>
+
+                    <div class="carousel-dots" role="tablist" aria-label="Quotes pagination selector">
+                        <span class="dot active" data-quote="0" role="tab" aria-selected="true" aria-label="Quote index 1" tabindex="0"></span>
+                        <span class="dot" data-quote="1" role="tab" aria-selected="false" aria-label="Quote index 2" tabindex="0"></span>
+                        <span class="dot" data-quote="2" role="tab" aria-selected="false" aria-label="Quote index 3" tabindex="0"></span>
+                        <span class="dot" data-quote="3" role="tab" aria-selected="false" aria-label="Quote index 4" tabindex="0"></span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Legacy Section & Animated Statistics -->
+        <section class="legacy-closing-section scroll-reveal" id="legacy" aria-labelledby="legacyHeading">
+            <div class="legacy-bg-overlay"></div>
+            <div class="section-container">
+                <div class="legacy-layout-split">
+                    <!-- Left: Text Legacy -->
+                    <div class="legacy-text-content">
+                        <span class="legacy-tag">In Memoriam</span>
+                        <h2 id="legacyHeading">A Light That Never Fades</h2>
+                        <p class="legacy-p">Ratan Tata leaves behind an legacy not measured in billions of dollars, but in the millions of lives touched, the villages powered, the animals sheltered, and the business standard raised to high moral altitudes.</p>
+                        
+                        <!-- Interesting Facts List -->
+                        <div class="facts-list-container">
+                            <h3>Interesting Facts</h3>
+                            <ul class="facts-list">
+                                <li>
+                                    <i class="fa-solid fa-paw" aria-hidden="true"></i>
+                                    <span><strong>Animal Advocate:</strong> Built special animal care shelters and famously opened the Taj luxury hotels to stray dogs in rainy weather.</span>
+                                </li>
+                                <li>
+                                    <i class="fa-solid fa-plane" aria-hidden="true"></i>
+                                    <span><strong>Licensed Aviator:</strong> A passionate pilot who held a private license and famously co-piloted an F-16 Falcon fighter jet at the age of 69.</span>
+                                </li>
+                                <li>
+                                    <i class="fa-solid fa-briefcase" aria-hidden="true"></i>
+                                    <span><strong>IBM Offer:</strong> Rejected an offer from IBM in the United States to return to India and join J.R.D. Tata in building the family business.</span>
+                                </li>
+                            </ul>
+                        </div>
+                    </div>
+
+                    <!-- Right: Animated Statistics -->
+                    <div class="legacy-stats-block" aria-live="polite">
+                        <h3>The Numbers of a Legacy</h3>
+                        
+                        <div class="stats-counter-grid">
+                            <!-- Stat 1 -->
+                            <div class="counter-card" tabindex="0">
+                                <h4 class="counter-number" data-target="100">$<span class="counter-val">0</span>B+</h4>
+                                <p>Tata Group Revenue</p>
+                            </div>
+                            
+                            <!-- Stat 2 -->
+                            <div class="counter-card" tabindex="0">
+                                <h4 class="counter-number" data-target="66"><span class="counter-val">0</span>%</h4>
+                                <p>Donated to Charitable Trusts</p>
+                            </div>
+
+                            <!-- Stat 3 -->
+                            <div class="counter-card" tabindex="0">
+                                <h4 class="counter-number" data-target="100"><span class="counter-val">0</span>+</h4>
+                                <p>Countries of Operation</p>
+                            </div>
+
+                            <!-- Stat 4 -->
+                            <div class="counter-card" tabindex="0">
+                                <h4 class="counter-number" data-target="1"><span class="counter-val">0</span>M+</h4>
+                                <p>Lives Systematically Uplifted</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Lightbox Modal -->
+    <div class="lightbox-modal" id="lightboxModal" role="dialog" aria-modal="true" aria-hidden="true" aria-label="Image Fullscreen View">
+        <span class="lightbox-close" id="lightboxClose" role="button" aria-label="Close Fullscreen View" tabindex="0">&times;</span>
+        <div class="lightbox-content-wrapper">
+            <img class="lightbox-img" id="lightboxImg" src="" alt="Fullscreen image container">
+            <div class="lightbox-caption" id="lightboxCaption"></div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="site-footer" role="contentinfo">
+        <div class="footer-container">
+            <div class="footer-brand">
+                <h2>TATA<span>.</span></h2>
+                <p>A premium tribute to the life, values, and leadership of Naval Ratan Tata (1937 — 2024).</p>
+            </div>
+            <div class="footer-links">
+                <h4>Navigation</h4>
+                <a href="#hero" tabindex="0">Home</a>
+                <a href="#biography" tabindex="0">Biography</a>
+                <a href="#timeline" tabindex="0">Timeline</a>
+                <a href="#achievements" tabindex="0">Achievements</a>
+                <a href="#companies" tabindex="0">Companies</a>
+                <a href="#philanthropy" tabindex="0">Philanthropy</a>
+            </div>
+            <div class="footer-credits">
+                <p>&copy; 2026 Tribute Legacy Portfolio. Built by Abhishek Baghel for Oasis Infobyte Web Development Internship.</p>
+                <div class="social-icons">
+                    <a href="https://github.com/AbhishekBaghel1968" target="_blank" aria-label="GitHub Developer Page link" tabindex="0"><i class="fa-brands fa-github"></i></a>
+                    <a href="https://linkedin.com" target="_blank" aria-label="LinkedIn Corporate Profile link" tabindex="0"><i class="fa-brands fa-linkedin"></i></a>
+                    <a href="https://tata.com" target="_blank" aria-label="Tata Group Official Web link" tabindex="0"><i class="fa-solid fa-globe"></i></a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Scripts -->
+    <script src="script.js"></script>
+</body>
+</html>

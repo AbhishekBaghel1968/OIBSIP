@@ -1,0 +1,781 @@
+/* =============================================================
+ * TASKFLOW AI - DESIGN SYSTEM & LAYOUT
+ * Supports Light, Dark, and Cyberpunk themes, fluid layouts,
+ * glassmorphism modules, and premium UI widgets.
+ * ============================================================= */
+
+/* 1. Theme Configuration Custom Variables */
+:root[data-theme="dark"] {
+  --bg-base: #080c14;
+  --bg-panel: rgba(15, 23, 42, 0.65);
+  --bg-input: rgba(10, 15, 30, 0.6);
+  --border-color: rgba(255, 255, 255, 0.08);
+  --text-main: #f8fafc;
+  --text-sub: #94a3b8;
+  --text-muted: #64748b;
+  --shadow-base: rgba(0, 0, 0, 0.4);
+  --glass-hover: rgba(21, 32, 54, 0.75);
+  --accent: #6366f1;
+  --accent-secondary: #8b5cf6;
+  --accent-gradient: linear-gradient(135deg, #6366f1, #8b5cf6);
+  --accent-glow: rgba(99, 102, 241, 0.3);
+  --card-glow: none;
+}
+
+:root[data-theme="light"] {
+  --bg-base: #f1f5f9;
+  --bg-panel: rgba(255, 255, 255, 0.7);
+  --bg-input: rgba(241, 245, 249, 0.8);
+  --border-color: rgba(15, 23, 42, 0.08);
+  --text-main: #0f172a;
+  --text-sub: #475569;
+  --text-muted: #94a3b8;
+  --shadow-base: rgba(15, 23, 42, 0.05);
+  --glass-hover: rgba(255, 255, 255, 0.95);
+  --accent: #4f46e5;
+  --accent-secondary: #7c3aed;
+  --accent-gradient: linear-gradient(135deg, #4f46e5, #7c3aed);
+  --accent-glow: rgba(79, 70, 229, 0.15);
+  --card-glow: none;
+}
+
+:root[data-theme="cyber"] {
+  --bg-base: #030307;
+  --bg-panel: rgba(5, 5, 12, 0.85);
+  --bg-input: rgba(0, 0, 0, 0.9);
+  --border-color: #ff007f; /* Hot Pink */
+  --text-main: #00ffcc; /* Neon Cyan */
+  --text-sub: #ff007f; /* Hot Pink */
+  --text-muted: #bc13fe; /* Neon Purple */
+  --shadow-base: rgba(255, 0, 127, 0.25);
+  --glass-hover: rgba(10, 10, 25, 0.95);
+  --accent: #39ff14; /* Neon Green */
+  --accent-secondary: #00ffcc;
+  --accent-gradient: linear-gradient(135deg, #ff007f, #00ffcc);
+  --accent-glow: rgba(57, 255, 20, 0.35);
+  --card-glow: 0 0 10px rgba(255, 0, 127, 0.35);
+}
+
+/* Constants */
+:root {
+  --success: #10b981;
+  --success-bg: rgba(16, 185, 129, 0.15);
+  --warning: #f59e0b;
+  --warning-bg: rgba(245, 158, 11, 0.15);
+  --danger: #ef4444;
+  --danger-bg: rgba(239, 68, 68, 0.15);
+
+  --priority-high: #ef4444;
+  --priority-medium: #f59e0b;
+  --priority-low: #3b82f6;
+
+  --radius-lg: 20px;
+  --radius-md: 12px;
+  --radius-sm: 8px;
+
+  --transition-fast: 0.15s ease;
+  --transition-normal: 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  --transition-slow: 0.5s ease;
+}
+
+/* 2. Global Resets & Base elements */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: 'Inter', -apple-system, sans-serif;
+}
+
+body {
+  background-color: var(--bg-base);
+  color: var(--text-main);
+  min-height: 100vh;
+  transition: background-color var(--transition-slow), color var(--transition-slow);
+  overflow-x: hidden;
+}
+
+/* Scrollbar Styles */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+::-webkit-scrollbar-track {
+  background: var(--bg-base);
+}
+::-webkit-scrollbar-thumb {
+  background: var(--border-color);
+  border-radius: 4px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: var(--accent);
+}
+
+/* Ambient Blur Elements */
+.glow-spot {
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(120px);
+  pointer-events: none;
+  opacity: 0.5;
+  z-index: 0;
+}
+.glow-spot-1 {
+  top: -10%;
+  left: -5%;
+  width: 35vw;
+  height: 35vw;
+  background: var(--accent);
+}
+.glow-spot-2 {
+  bottom: 5%;
+  right: -5%;
+  width: 40vw;
+  height: 40vw;
+  background: var(--accent-secondary);
+}
+
+/* 3. Core Shell Layout (Sidebar + Main Content Grid) */
+.app-layout {
+  display: flex;
+  min-height: 100vh;
+  position: relative;
+  z-index: 1;
+}
+
+/* Sidebar Styling */
+.app-sidebar {
+  width: 260px;
+  background: var(--bg-panel);
+  backdrop-filter: blur(25px);
+  -webkit-backdrop-filter: blur(25px);
+  border-right: 1px solid var(--border-color);
+  display: flex;
+  flex-direction: column;
+  padding: 2rem 1.25rem;
+  box-shadow: 4px 0 25px rgba(0, 0, 0, 0.15);
+  position: fixed;
+  top: 0;
+  bottom: 0;
+  left: 0;
+  z-index: 100;
+  transition: transform var(--transition-normal);
+}
+
+.logo-area {
+  display: flex;
+  align-items: center;
+  gap: 0.85rem;
+  margin-bottom: 2.5rem;
+}
+.logo-icon {
+  width: 40px;
+  height: 40px;
+  background: var(--accent-gradient);
+  border-radius: 10px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #fff;
+  font-weight: bold;
+  box-shadow: 0 4px 15px var(--accent-glow);
+}
+.logo-text h1 {
+  font-family: 'Outfit', sans-serif;
+  font-size: 1.35rem;
+  font-weight: 800;
+  line-height: 1.1;
+  background: var(--accent-gradient);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+.logo-text span {
+  font-size: 0.7rem;
+  font-weight: 600;
+  color: var(--text-muted);
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
+
+/* Navigation Links */
+.sidebar-nav {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  flex: 1;
+}
+.nav-item {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  padding: 0.85rem 1.2rem;
+  border-radius: var(--radius-md);
+  color: var(--text-sub);
+  text-decoration: none;
+  font-weight: 500;
+  font-size: 0.95rem;
+  border: 1px solid transparent;
+  cursor: pointer;
+  background: transparent;
+  transition: all var(--transition-fast);
+}
+.nav-item:hover {
+  background: var(--glass-hover);
+  color: var(--text-main);
+}
+.nav-item.active {
+  background: var(--bg-input);
+  color: var(--text-main);
+  border-color: var(--border-color);
+  box-shadow: var(--card-glow);
+}
+.nav-item i, .nav-item svg {
+  width: 20px;
+  height: 20px;
+  color: var(--accent);
+}
+
+.sidebar-user {
+  margin-top: auto;
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  padding-top: 1.5rem;
+  border-top: 1px solid var(--border-color);
+}
+.user-avatar {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  background: var(--accent-gradient);
+  color: #fff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 700;
+  font-size: 1.1rem;
+}
+.user-info {
+  flex: 1;
+  overflow: hidden;
+}
+.user-name {
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: var(--text-main);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.user-status {
+  font-size: 0.72rem;
+  color: var(--text-muted);
+}
+.btn-logout {
+  background: transparent;
+  border: none;
+  color: var(--text-muted);
+  cursor: pointer;
+  padding: 0.3rem;
+  border-radius: 5px;
+}
+.btn-logout:hover {
+  color: var(--danger);
+  background: var(--danger-bg);
+}
+
+/* Main Dashboard Panel */
+.app-content {
+  flex: 1;
+  margin-left: 260px;
+  padding: 2.5rem;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+/* Navbar top header */
+.app-navbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 2rem;
+}
+.nav-title h2 {
+  font-family: 'Outfit', sans-serif;
+  font-size: 1.8rem;
+  font-weight: 700;
+  color: var(--text-main);
+}
+.nav-actions {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+}
+
+/* Glassmorphism Cards styling */
+.glass-card {
+  background: var(--bg-panel);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-lg);
+  box-shadow: 0 8px 32px var(--shadow-base);
+  padding: 1.75rem;
+  margin-bottom: 1.5rem;
+  box-shadow: var(--card-glow);
+  transition: transform var(--transition-normal), border-color var(--transition-normal);
+}
+.glass-card:hover {
+  border-color: rgba(99, 102, 241, 0.25);
+}
+
+/* 4. Form Controls and Inputs */
+.input-field {
+  width: 100%;
+  padding: 0.85rem 1.1rem;
+  background: var(--bg-input);
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-md);
+  color: var(--text-main);
+  font-size: 0.95rem;
+  outline: none;
+  transition: all var(--transition-fast);
+}
+.input-field:focus {
+  border-color: var(--accent);
+  box-shadow: 0 0 0 3px var(--accent-glow);
+}
+
+.form-select {
+  padding: 0.85rem 1.1rem;
+  background: var(--bg-input);
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-md);
+  color: var(--text-main);
+  font-size: 0.95rem;
+  outline: none;
+  cursor: pointer;
+  transition: all var(--transition-fast);
+}
+.form-select:focus {
+  border-color: var(--accent);
+}
+
+/* Buttons Styles */
+.btn {
+  padding: 0.85rem 1.5rem;
+  border: none;
+  border-radius: var(--radius-md);
+  font-size: 0.95rem;
+  font-weight: 600;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  transition: all var(--transition-fast);
+}
+.btn-primary {
+  background: var(--accent-gradient);
+  color: #fff;
+  box-shadow: 0 4px 15px var(--accent-glow);
+}
+.btn-primary:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 20px var(--accent-glow);
+}
+.btn-primary:active {
+  transform: translateY(0);
+}
+.btn-secondary {
+  background: var(--bg-input);
+  border: 1px solid var(--border-color);
+  color: var(--text-main);
+}
+.btn-secondary:hover {
+  background: var(--glass-hover);
+  transform: translateY(-1px);
+}
+.btn-danger {
+  background: var(--danger);
+  color: #fff;
+}
+.btn-danger:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 15px rgba(239, 68, 68, 0.3);
+}
+
+/* 5. Drag & Drop Task lists */
+.tasks-list-container {
+  display: flex;
+  flex-direction: column;
+  gap: 0.85rem;
+}
+.task-card {
+  background: var(--bg-panel);
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-md);
+  padding: 1.1rem 1.35rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  cursor: grab;
+  position: relative;
+  transition: all var(--transition-normal);
+  box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+  animation: slideUp 0.3s ease;
+}
+.task-card:active {
+  cursor: grabbing;
+}
+.task-card.dragging {
+  opacity: 0.4;
+  border-style: dashed;
+}
+.task-card.prio-high { border-left: 4px solid var(--priority-high); }
+.task-card.prio-medium { border-left: 4px solid var(--priority-medium); }
+.task-card.prio-low { border-left: 4px solid var(--priority-low); }
+
+.task-card-header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 0.85rem;
+}
+.task-card-title {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.75rem;
+  flex: 1;
+}
+.task-checkbox-container {
+  display: flex;
+  align-items: center;
+  margin-top: 0.15rem;
+}
+.task-cb {
+  appearance: none;
+  width: 18px;
+  height: 18px;
+  border: 2px solid var(--text-muted);
+  border-radius: 5px;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all var(--transition-fast);
+}
+.task-cb:checked {
+  background: var(--success);
+  border-color: var(--success);
+}
+.task-cb:checked::after {
+  content: '\f00c';
+  font-family: 'Font Awesome 6 Free';
+  font-weight: 900;
+  color: #fff;
+  font-size: 0.7rem;
+}
+.task-card-text {
+  font-size: 0.95rem;
+  font-weight: 500;
+  color: var(--text-main);
+  line-height: 1.35;
+  word-break: break-word;
+}
+.task-card.completed .task-card-text {
+  text-decoration: line-through;
+  color: var(--text-muted);
+}
+
+.task-card-meta {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  font-size: 0.75rem;
+  color: var(--text-muted);
+}
+.meta-tag {
+  padding: 0.15rem 0.5rem;
+  border-radius: 4px;
+  font-weight: 600;
+  text-transform: uppercase;
+  font-size: 0.65rem;
+}
+.meta-tag-prio-high { background: rgba(239, 68, 68, 0.12); color: var(--priority-high); }
+.meta-tag-prio-medium { background: rgba(245, 158, 11, 0.12); color: var(--priority-medium); }
+.meta-tag-prio-low { background: rgba(59, 130, 246, 0.12); color: var(--priority-low); }
+
+.meta-tag-cat {
+  background: var(--bg-input);
+  border: 1px solid var(--border-color);
+  color: var(--text-sub);
+}
+.meta-deadline {
+  display: flex;
+  align-items: center;
+  gap: 0.25rem;
+}
+.meta-deadline.overdue {
+  color: var(--danger);
+  font-weight: 600;
+}
+
+.subtask-summary {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  background: var(--bg-input);
+  padding: 0.4rem 0.75rem;
+  border-radius: 6px;
+  font-size: 0.8rem;
+  border: 1px solid var(--border-color);
+  margin-top: 0.25rem;
+}
+.subtasks-list-panel {
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+  padding-left: 1.5rem;
+  margin-top: 0.35rem;
+  animation: fadeIn 0.2s ease;
+}
+.subtask-item {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-size: 0.85rem;
+}
+
+/* 6. Pomodoro Widget */
+.pomodoro-container {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+}
+.timer-modes {
+  display: flex;
+  gap: 0.5rem;
+  margin-bottom: 1.5rem;
+  background: var(--bg-input);
+  padding: 0.3rem;
+  border-radius: var(--radius-md);
+  border: 1px solid var(--border-color);
+}
+.timer-mode-btn {
+  padding: 0.5rem 1rem;
+  border: none;
+  background: transparent;
+  color: var(--text-sub);
+  border-radius: var(--radius-sm);
+  font-size: 0.85rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+.timer-mode-btn.active {
+  background: var(--bg-panel);
+  color: var(--accent);
+}
+.timer-clock {
+  font-family: 'Outfit', sans-serif;
+  font-size: 4rem;
+  font-weight: 800;
+  letter-spacing: -2px;
+  color: var(--text-main);
+  text-shadow: 0 0 15px var(--accent-glow);
+  margin-bottom: 1.5rem;
+  line-height: 1;
+}
+.timer-actions {
+  display: flex;
+  gap: 1rem;
+}
+
+/* 7. Calendar Grid Layout */
+.calendar-grid-wrapper {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+.calendar-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+.calendar-grid {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  gap: 6px;
+}
+.calendar-day-header {
+  text-align: center;
+  font-weight: 600;
+  font-size: 0.8rem;
+  color: var(--text-muted);
+  padding: 0.5rem;
+  text-transform: uppercase;
+}
+.calendar-day-cell {
+  background: var(--bg-panel);
+  border: 1px solid var(--border-color);
+  border-radius: 8px;
+  min-height: 90px;
+  padding: 6px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  cursor: pointer;
+  transition: all var(--transition-fast);
+}
+.calendar-day-cell:hover {
+  background: var(--glass-hover);
+  border-color: var(--accent);
+}
+.calendar-day-cell.inactive {
+  opacity: 0.3;
+}
+.calendar-day-cell.today {
+  border: 2px solid var(--accent);
+  box-shadow: var(--card-glow);
+}
+.cell-number {
+  font-size: 0.85rem;
+  font-weight: 700;
+  color: var(--text-main);
+}
+.calendar-task-badge {
+  font-size: 0.65rem;
+  padding: 2px 4px;
+  border-radius: 3px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.cal-badge-prio-high { background: var(--priority-high); color: #fff; }
+.cal-badge-prio-medium { background: var(--priority-medium); color: #fff; }
+.cal-badge-prio-low { background: var(--priority-low); color: #fff; }
+
+/* 8. Voice Assistant Glowing Indicator */
+.voice-assistant-fab {
+  position: fixed;
+  bottom: 2rem;
+  right: 2rem;
+  width: 55px;
+  height: 55px;
+  border-radius: 50%;
+  background: var(--accent-gradient);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #fff;
+  cursor: pointer;
+  box-shadow: 0 6px 20px var(--accent-glow);
+  z-index: 1000;
+  border: none;
+  transition: all var(--transition-normal);
+}
+.voice-assistant-fab:hover {
+  transform: scale(1.1);
+}
+.voice-assistant-fab.listening {
+  animation: pulseGlow 1.5s infinite;
+}
+.voice-transcript-bubble {
+  position: fixed;
+  bottom: 6rem;
+  right: 2rem;
+  max-width: 300px;
+  background: var(--bg-panel);
+  border: 1px solid var(--accent);
+  border-radius: 12px;
+  padding: 0.85rem 1.1rem;
+  box-shadow: 0 10px 25px rgba(0,0,0,0.3);
+  font-size: 0.85rem;
+  z-index: 1000;
+  animation: slideUp 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+
+/* 9. Toast notifications */
+.toast-bar-container {
+  position: fixed;
+  top: 1.5rem;
+  right: 1.5rem;
+  z-index: 99999;
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem;
+  width: 300px;
+  max-width: 90vw;
+}
+.toast-msg {
+  background: var(--bg-panel);
+  backdrop-filter: blur(15px);
+  -webkit-backdrop-filter: blur(15px);
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-md);
+  padding: 0.85rem 1.1rem;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  color: var(--text-main);
+  animation: slideInLeft 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+  transition: all var(--transition-normal);
+}
+.toast-msg.toast-success { border-left: 4px solid var(--success); }
+.toast-msg.toast-danger { border-left: 4px solid var(--danger); }
+.toast-msg.toast-warning { border-left: 4px solid var(--warning); }
+.toast-msg.toast-info { border-left: 4px solid var(--accent); }
+
+/* 10. CSS Animations */
+@keyframes slideUp {
+  from { transform: translateY(15px); opacity: 0; }
+  to { transform: translateY(0); opacity: 1; }
+}
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+@keyframes slideInLeft {
+  from { transform: translateX(120%); opacity: 0; }
+  to { transform: translateX(0); opacity: 1; }
+}
+@keyframes pulseGlow {
+  0% { box-shadow: 0 0 0 0 rgba(99, 102, 241, 0.6); }
+  70% { box-shadow: 0 0 0 15px rgba(99, 102, 241, 0); }
+  100% { box-shadow: 0 0 0 0 rgba(99, 102, 241, 0); }
+}
+
+/* Authentication Page designs */
+.auth-wrapper {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 1.5rem;
+  background-color: var(--bg-base);
+}
+.auth-card {
+  width: 100%;
+  max-width: 420px;
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+}
+
+/* Responsive adjustments */
+@media (max-width: 992px) {
+  .app-sidebar {
+    transform: translateX(-100%);
+  }
+  .app-sidebar.mobile-open {
+    transform: translateX(0);
+  }
+  .app-content {
+    margin-left: 0;
+    padding: 1.5rem;
+  }
+}

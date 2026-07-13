@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SecureAuth Pro - Register Identity</title>
+  
+  <!-- FontAwesome Icons for modern web UI -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  
+  <!-- Application Styling -->
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+  <!-- Cybernetic Glow Orbs for visual layout -->
+  <div class="cyber-orb orb-cyan"></div>
+  <div class="cyber-orb orb-purple"></div>
+  <div class="cyber-orb orb-gold"></div>
+
+  <div class="auth-container">
+    <div class="auth-card">
+      <div class="card-header-line"></div>
+      
+      <div class="card-header">
+        <div class="brand-icon">
+          <i class="fa-solid fa-user-shield"></i>
+        </div>
+        <h2>Register Identity</h2>
+        <p>Provision new security tokens in system core</p>
+      </div>
+
+      <!-- Error message container (hidden by default) -->
+      <div class="error-container" id="error-message">
+        <i class="fa-solid fa-triangle-exclamation"></i>
+        <span class="msg-text">Validation checks failed.</span>
+      </div>
+
+      <!-- Success message container (hidden by default) -->
+      <div class="success-container" id="success-message">
+        <i class="fa-solid fa-square-check"></i>
+        <span class="msg-text">Identity established successfully!</span>
+      </div>
+
+      <!-- Register Form -->
+      <form id="register-form">
+        
+        <!-- Username Input -->
+        <div class="form-group">
+          <label class="form-label" for="register-username">Username</label>
+          <div class="input-wrapper">
+            <input 
+              type="text" 
+              id="register-username" 
+              class="form-input" 
+              placeholder="e.g., neo"
+              autocomplete="off"
+              required
+            >
+            <i class="fa-solid fa-user-tag input-icon"></i>
+          </div>
+        </div>
+
+        <!-- Email Input -->
+        <div class="form-group">
+          <label class="form-label" for="register-email">Email Address</label>
+          <div class="input-wrapper">
+            <input 
+              type="email" 
+              id="register-email" 
+              class="form-input" 
+              placeholder="neo@matrix.io"
+              autocomplete="off"
+              required
+            >
+            <i class="fa-solid fa-envelope input-icon"></i>
+          </div>
+        </div>
+
+        <!-- Role Selector -->
+        <div class="form-group">
+          <label class="form-label" for="register-role">Security Clearance (Role)</label>
+          <div class="input-wrapper">
+            <select id="register-role" class="form-input form-select" required>
+              <option value="user" selected>Standard User</option>
+              <option value="admin">System Administrator</option>
+            </select>
+            <i class="fa-solid fa-user-lock input-icon"></i>
+            <i class="fa-solid fa-chevron-down select-arrow"></i>
+          </div>
+        </div>
+
+        <!-- Admin Access Key (Conditional) -->
+        <div class="form-group admin-key-container" id="admin-key-container">
+          <label class="form-label" for="register-admin-key">Admin Access Passcode</label>
+          <div class="input-wrapper">
+            <input 
+              type="text" 
+              id="register-admin-key" 
+              class="form-input" 
+              placeholder="Enter ADMIN123"
+              autocomplete="off"
+            >
+            <i class="fa-solid fa-key input-icon"></i>
+          </div>
+        </div>
+
+        <!-- Secret Recovery Passphrase (For Password Resets) -->
+        <div class="form-group">
+          <label class="form-label" for="register-recovery">Secret Recovery Key</label>
+          <div class="input-wrapper">
+            <input 
+              type="text" 
+              id="register-recovery" 
+              class="form-input" 
+              placeholder="Passphrase to reset password (e.g. morpheus)"
+              autocomplete="off"
+              required
+            >
+            <i class="fa-solid fa-shield-halved input-icon"></i>
+          </div>
+        </div>
+
+        <!-- Password Input -->
+        <div class="form-group">
+          <label class="form-label" for="register-password">Password</label>
+          <div class="input-wrapper">
+            <input 
+              type="password" 
+              id="register-password" 
+              class="form-input" 
+              placeholder="Minimum 8 characters"
+              autocomplete="new-password"
+              required
+            >
+            <i class="fa-solid fa-lock input-icon"></i>
+            <i class="fa-regular fa-eye password-toggle" id="toggle-password"></i>
+          </div>
+
+          <!-- Password Live Rules Status Checker -->
+          <div class="password-validator">
+            <div class="validator-title">Password Security Policy</div>
+            <div class="validator-rule" id="rule-length">
+              <i class="fa-regular fa-circle"></i> Minimum 8 characters
+            </div>
+            <div class="validator-rule" id="rule-number">
+              <i class="fa-regular fa-circle"></i> Must contain at least 1 number
+            </div>
+          </div>
+        </div>
+
+        <!-- Register Button -->
+        <button type="submit" class="cyber-btn" id="register-btn">
+          <i class="fa-solid fa-cloud-arrow-up"></i>
+          Create Identity
+        </button>
+
+      </form>
+
+      <!-- Footer navigation -->
+      <div class="auth-footer">
+        <p>Already registered? <a href="index.html" class="auth-link">Login Terminal</a></p>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- Shared authentication logic -->
+  <script src="js/auth.js"></script>
+</body>
+</html>

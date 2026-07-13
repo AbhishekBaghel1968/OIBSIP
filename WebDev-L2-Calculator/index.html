@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CalcPro X - Premium Scientific Calculator</title>
+  <!-- Google Fonts: Plus Jakarta Sans for UI, Share Tech Mono for screen -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700&family=Share+Tech+Mono&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body class="theme-dark">
+
+  <!-- Ambient Backdrop Glows -->
+  <div class="ambient-glow glow-1"></div>
+  <div class="ambient-glow glow-2"></div>
+
+  <!-- Main Workspace Container -->
+  <main class="app-container" role="application" aria-label="CalcPro X Calculator">
+    
+    <!-- Calculator Card -->
+    <div class="calculator-card">
+      
+      <!-- Top Control Bar (Theme & Mode Toggles) -->
+      <header class="calc-header">
+        <div class="brand">
+          <span class="logo-accent">Calc</span>Pro X
+        </div>
+        
+        <!-- Theme Selector Pill -->
+        <div class="theme-pill-selector" role="radiogroup" aria-label="Theme switcher">
+          <button id="theme-dark" class="theme-btn active" aria-checked="true" role="radio" aria-label="Dark Theme" title="Dark Theme">
+            <span class="theme-dot dark-dot"></span>
+          </button>
+          <button id="theme-light" class="theme-btn" aria-checked="false" role="radio" aria-label="Light Theme" title="Light Theme">
+            <span class="theme-dot light-dot"></span>
+          </button>
+          <button id="theme-cyber" class="theme-btn" aria-checked="false" role="radio" aria-label="Cyber Theme" title="Cyber Theme">
+            <span class="theme-dot cyber-dot"></span>
+          </button>
+        </div>
+      </header>
+
+      <!-- Glassmorphic Screen Container -->
+      <section id="screen-container" class="screen-container" aria-live="polite">
+        <!-- Display Header (Memory, Rad/Deg indicators, Copy button) -->
+        <div class="screen-meta">
+          <div class="indicators">
+            <span id="angle-indicator" class="indicator-badge" title="Angle Unit">DEG</span>
+            <span id="memory-indicator" class="indicator-badge memory-badge" title="Memory Register">M</span>
+          </div>
+          <button id="btn-copy-result" class="icon-action-btn" title="Copy output to clipboard" aria-label="Copy Result">
+            <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>
+          </button>
+        </div>
+
+        <!-- Expression view (formula path) -->
+        <div id="calc-expression" class="calc-expression-display" aria-label="Active expression"></div>
+
+        <!-- Main text view (number typed or output) -->
+        <div id="calc-display" class="calc-main-display" aria-label="Calculator screen value">0</div>
+      </section>
+
+      <!-- Sub-Control bar (Angle Toggle, Sci Mode Toggle, History Drawer toggle) -->
+      <section class="mode-bar">
+        <button class="btn-mode-toggle" data-type="angle" aria-label="Toggle degrees and radians">
+          Rad / Deg
+        </button>
+        <button id="btn-toggle-scientific" class="btn-mode-toggle active" aria-label="Toggle scientific keyboard mode" aria-pressed="true">
+          Sci Mode
+        </button>
+        <button id="btn-toggle-history" class="btn-mode-toggle" aria-expanded="false" aria-controls="history-panel" aria-label="Toggle calculation history panel">
+          History
+        </button>
+      </section>
+
+      <!-- Keypad Grid Wrap -->
+      <div id="keypad-layout" class="keypad-layout show-scientific">
+        
+        <!-- Scientific Keypad Block -->
+        <div id="scientific-keypad" class="scientific-keypad" aria-label="Scientific functions">
+          <button class="btn btn-sci" data-type="function" data-val="sin" aria-label="Sine">sin</button>
+          <button class="btn btn-sci" data-type="function" data-val="cos" aria-label="Cosine">cos</button>
+          <button class="btn btn-sci" data-type="function" data-val="tan" aria-label="Tangent">tan</button>
+          <button class="btn btn-sci" data-type="function" data-val="sqrt" aria-label="Square root">√</button>
+          
+          <button class="btn btn-sci" data-type="function" data-val="log" aria-label="Logarithm base 10">log</button>
+          <button class="btn btn-sci" data-type="function" data-val="ln" aria-label="Natural logarithm">ln</button>
+          <button class="btn btn-sci" data-type="square" aria-label="Square value">x²</button>
+          <button class="btn btn-sci" data-type="operator" data-val="^" aria-label="Power raise to exponent">x^y</button>
+
+          <button class="btn btn-sci" data-type="constant" data-val="π" aria-label="Constant Pi">π</button>
+          <button class="btn btn-sci" data-type="constant" data-val="e" aria-label="Constant Euler's number">e</button>
+          <button class="btn btn-sci" data-type="parenthesis" data-val="(" aria-label="Open bracket">(</button>
+          <button class="btn btn-sci" data-type="parenthesis" data-val=")" aria-label="Close bracket">)</button>
+        </div>
+
+        <!-- Basic Keypad Block (Including memory rows & numerical grid) -->
+        <div class="basic-keypad" aria-label="Standard layout">
+          
+          <!-- Memory Function Subgrid -->
+          <div class="memory-row">
+            <button class="btn btn-mem" data-type="memory" data-val="MC" aria-label="Memory Clear">MC</button>
+            <button class="btn btn-mem" data-type="memory" data-val="MR" aria-label="Memory Recall">MR</button>
+            <button class="btn btn-mem" data-type="memory" data-val="M+" aria-label="Memory Addition">M+</button>
+            <button class="btn btn-mem" data-type="memory" data-val="M-" aria-label="Memory Subtraction">M-</button>
+            <button class="btn btn-mem" data-type="memory" data-val="MS" aria-label="Memory Save">MS</button>
+          </div>
+
+          <!-- Numbers and basic arithmetic keys -->
+          <div class="digits-row">
+            <!-- Row 1 -->
+            <button class="btn btn-danger" data-type="clear" aria-label="Clear All">C</button>
+            <button class="btn btn-action" data-type="backspace" aria-label="Backspace delete">⌫</button>
+            <button class="btn btn-action" data-type="percent" aria-label="Percentage">%</button>
+            <button class="btn btn-operator" data-type="operator" data-val="÷" aria-label="Division">÷</button>
+
+            <!-- Row 2 -->
+            <button class="btn btn-num" data-type="number" data-val="7" aria-label="Seven">7</button>
+            <button class="btn btn-num" data-type="number" data-val="8" aria-label="Eight">8</button>
+            <button class="btn btn-num" data-type="number" data-val="9" aria-label="Nine">9</button>
+            <button class="btn btn-operator" data-type="operator" data-val="×" aria-label="Multiplication">×</button>
+
+            <!-- Row 3 -->
+            <button class="btn btn-num" data-type="number" data-val="4" aria-label="Four">4</button>
+            <button class="btn btn-num" data-type="number" data-val="5" aria-label="Five">5</button>
+            <button class="btn btn-num" data-type="number" data-val="6" aria-label="Six">6</button>
+            <button class="btn btn-operator" data-type="operator" data-val="−" aria-label="Subtraction">−</button>
+
+            <!-- Row 4 -->
+            <button class="btn btn-num" data-type="number" data-val="1" aria-label="One">1</button>
+            <button class="btn btn-num" data-type="number" data-val="2" aria-label="Two">2</button>
+            <button class="btn btn-num" data-type="number" data-val="3" aria-label="Three">3</button>
+            <button class="btn btn-operator" data-type="operator" data-val="+" aria-label="Addition">+</button>
+
+            <!-- Row 5 -->
+            <button class="btn btn-num btn-zero" data-type="number" data-val="0" aria-label="Zero">0</button>
+            <button class="btn btn-num" data-type="decimal" aria-label="Decimal point">.</button>
+            <button class="btn btn-equals" data-type="equals" aria-label="Equals result">=</button>
+          </div>
+
+        </div>
+      </div>
+
+    </div>
+
+    <!-- Slide History Drawer Side Panel -->
+    <aside id="history-panel" class="history-panel" aria-label="Calculation History Drawer">
+      <div class="history-header">
+        <h2>Calculation History</h2>
+        <button id="btn-close-history" class="icon-close-btn" aria-label="Close calculation history panel">
+          <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>
+        </button>
+      </div>
+
+      <!-- Scrollable History List -->
+      <div class="history-content">
+        <div id="history-empty" class="history-empty">
+          <svg xmlns="http://www.w3.org/2000/svg" width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-dasharray="4 4" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" class="empty-icon"><circle cx="12" cy="12" r="10"></circle><polyline points="12 6 12 12 16 14"></polyline></svg>
+          <p>No calculation history recorded yet.</p>
+        </div>
+        <div id="history-list" class="history-list">
+          <!-- Loaded dynamically from script.js -->
+        </div>
+      </div>
+
+      <!-- Action Footer for History Panel -->
+      <div class="history-footer">
+        <button id="btn-clear-history" class="footer-action-btn btn-danger-text" aria-label="Clear all local history log">
+          Clear Log
+        </button>
+        <button id="btn-export-history" class="footer-action-btn btn-accent-fill" aria-label="Export log history to CSV sheet file">
+          Export (CSV)
+        </button>
+      </div>
+    </aside>
+
+    <!-- Floating Action Toast Notices -->
+    <div id="toast-notification" class="toast-notification" role="status" aria-live="polite">
+      Copied to clipboard!
+    </div>
+
+  </main>
+
+  <!-- Loader Script -->
+  <script src="script.js"></script>
+  
+  <!-- Add interactive dynamic CSS classes toggle logic for visual effects -->
+  <script>
+    // Local script snippet to handle layout resizing interactions directly
+    const sciToggle = document.getElementById('btn-toggle-scientific');
+    const keypadLayout = document.getElementById('keypad-layout');
+    
+    if (sciToggle && keypadLayout) {
+      sciToggle.addEventListener('click', () => {
+        const isSciMode = keypadLayout.classList.toggle('show-scientific');
+        sciToggle.classList.toggle('active', isSciMode);
+        sciToggle.setAttribute('aria-pressed', isSciMode);
+      });
+    }
+  </script>
+</body>
+</html>
