@@ -1,40 +1,45 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>SecureAuth Pro - Administrator Command Center</title>
-  
+
   <!-- FontAwesome Icons for modern web UI -->
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-  
+
   <!-- Application Styling -->
   <link rel="stylesheet" href="css/style.css">
 </head>
+
 <body>
 
   <!-- Cybernetic Glow Orbs for visual layout -->
-  <div class="cyber-orb orb-cyan" style="background: var(--secondary-purple); top: -200px; left: -100px; opacity: 0.15;"></div>
-  <div class="cyber-orb orb-purple" style="background: var(--accent-gold); bottom: -150px; right: -150px; opacity: 0.15;"></div>
+  <div class="cyber-orb orb-cyan"
+    style="background: var(--secondary-purple); top: -200px; left: -100px; opacity: 0.15;"></div>
+  <div class="cyber-orb orb-purple"
+    style="background: var(--accent-gold); bottom: -150px; right: -150px; opacity: 0.15;"></div>
   <div class="cyber-orb orb-gold" style="background: var(--primary-cyan); top: 30%; left: 80%; opacity: 0.08;"></div>
 
   <!-- Dashboard Container -->
   <div class="dashboard-container" style="max-width: 1200px;">
     <div class="dashboard-card admin-card">
       <div class="card-header-line admin-line"></div>
-      
+
       <!-- Top header layout -->
       <div class="dashboard-header">
         <div class="dashboard-brand admin-brand">
           <i class="fa-solid fa-user-shield"></i>
           <div>
             <h1>SecureAuth Pro</h1>
-            <p style="color: var(--text-secondary); font-size: 0.72rem; letter-spacing: 1px; text-transform: uppercase;">
+            <p
+              style="color: var(--text-secondary); font-size: 0.72rem; letter-spacing: 1px; text-transform: uppercase;">
               Command Center &bull; Administrator Node
             </p>
           </div>
         </div>
-        
+
         <button id="logout-btn" class="logout-btn">
           <i class="fa-solid fa-right-from-bracket"></i>
           Terminate Session
@@ -43,27 +48,27 @@
 
       <!-- Dashboard grid content -->
       <div class="dashboard-grid">
-        
+
         <!-- Left: Profile & Metrics Widget -->
         <div style="display: flex; flex-direction: column; gap: 20px;">
-          
+
           <!-- Profile details -->
           <div class="dashboard-widget user-profile-card">
             <div class="widget-title">
               <i class="fa-solid fa-id-card"></i>
               Admin Session
             </div>
-            
+
             <div class="profile-avatar-container">
               <div class="profile-avatar-ring"></div>
               <div class="profile-avatar">
                 <i class="fa-solid fa-user-tie"></i>
               </div>
             </div>
-            
+
             <div class="profile-name" id="profile-name">Loading...</div>
             <div class="profile-role" style="color: var(--accent-gold);">Super Administrator</div>
-            
+
             <div class="profile-meta-item">
               <span class="profile-meta-label">Username</span>
               <span class="profile-meta-value" id="dash-username">Loading...</span>
@@ -88,7 +93,7 @@
               <i class="fa-solid fa-chart-simple"></i>
               Core Telemetry
             </div>
-            
+
             <div class="admin-metrics-row">
               <div class="metric-card">
                 <h3 id="metric-total-users">0</h3>
@@ -106,16 +111,20 @@
           </div>
 
         </div>
-        
+
         <!-- Right: Management Operations & Logs -->
         <div style="display: flex; flex-direction: column; gap: 20px;">
-          
+
           <!-- System Status Bar -->
-          <div class="status-indicator" style="background: rgba(255, 200, 0, 0.03); border-color: var(--accent-gold); color: var(--accent-gold);">
-            <div class="status-dot" style="background-color: var(--accent-gold); box-shadow: 0 0 10px var(--accent-gold); animation: pulse-green 2s infinite;"></div>
+          <div class="status-indicator"
+            style="background: rgba(255, 200, 0, 0.03); border-color: var(--accent-gold); color: var(--accent-gold);">
+            <div class="status-dot"
+              style="background-color: var(--accent-gold); box-shadow: 0 0 10px var(--accent-gold); animation: pulse-green 2s infinite;">
+            </div>
             <div class="status-text">
               <h4 style="color: var(--accent-gold);">Administrative Privileges Granted</h4>
-              <p style="color: var(--text-secondary);">Core system modifications, access lockout resets, and log controls unlocked.</p>
+              <p style="color: var(--text-secondary);">Core system modifications, access lockout resets, and log
+                controls unlocked.</p>
             </div>
           </div>
 
@@ -125,7 +134,7 @@
               <i class="fa-solid fa-users-gear"></i>
               User Clearance Management
             </div>
-            
+
             <div class="table-responsive">
               <table class="admin-table">
                 <thead>
@@ -140,7 +149,8 @@
                 <tbody id="users-table-body">
                   <!-- User rows injected by JS -->
                   <tr>
-                    <td colspan="5" style="text-align: center; color: var(--text-muted);">Loading system directory...</td>
+                    <td colspan="5" style="text-align: center; color: var(--text-muted);">Loading system directory...
+                    </td>
                   </tr>
                 </tbody>
               </table>
@@ -169,4 +179,5 @@
   <script src="js/auth.js"></script>
   <script src="js/admin.js"></script>
 </body>
+
 </html>
